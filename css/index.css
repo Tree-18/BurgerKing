@@ -1,4 +1,4 @@
-/* 상단 메뉴 */
+/* 상단고정. 스크롤 내려도 메뉴는 위에 그대로 있게 함. */
 #head_layout {
   position: fixed;
   top: 0;
@@ -6,25 +6,40 @@
   z-index: 10;
   background-color: #f5ebdc;
 }
+
 #head_layout .inner {
   height: 98px;
   display: flex;
-  align-items: center;
 }
+
+#head_layout .inner > img {
+  margin: auto 0;
+}
+
 .main-menu {
   display: flex;
   flex-grow: 1;
-  /* 이부분은 AI를 사용했습니다! 상단 메뉴 사이의 간격을 균등하게 맞춥니다. */
-  justify-content: space-between;
-  margin: 0 3%;
+  margin: auto 3%;
 }
+
+.main-menu > li:first-child {
+  margin-left: 0;
+}
+
 .main-menu > li {
+  margin-left: auto;
   position: relative;
   padding: 32px 0;
   font-size: 19px;
 }
-.main-menu > li:hover { color: #d62300; }
-/* 상단 메뉴에 마우스를 올리면 하위 메뉴 표시 */
+
+.main-menu > li:hover {
+  color: #d62300;
+}
+
+
+
+/* 평소엔 안보이게 해놓고 메뉴에 마우스 올렸을때만 flex로 가로정렬 */
 .sub-menu {
   display: none;
   position: absolute;
@@ -39,19 +54,23 @@
   font-size: 16px;
   line-height: 58px;
 }
+
 .main-menu > li:hover .sub-menu {
   display: flex;
 }
+
 .sub-menu li {
   padding: 0 12px;
   opacity: .4;
   transition: .3s;
 }
+
 .sub-menu li:hover {
   opacity: 1;
 }
+
 #head_layout .btn {
-  margin-left: 20px;
+  margin: auto 0 auto 20px;
   height: 36px;
   box-sizing: border-box;
   padding: 5px 16px 5px 34px;
@@ -63,18 +82,40 @@
   background-position: 16px center;
 }
 
+
+
 /* 메인 배너 */
-#body_layout { padding: 98px 0 90px; }
-/* 이부분은 AI를 사용했습니다! 배너와 오른쪽 안내 영역을 양쪽 끝에 배치합니다. */
-.banner { display: flex; justify-content: space-between; }
+#body_layout {
+  padding: 98px 0 90px;
+}
+
+.banner {
+  display: flex;
+}
+
 .event {
   width: 65%;
   border-radius: 20px;
 }
-.event img { width: 100%; height: 100%; }
-.event .swiper-pagination { bottom: 24px; }
-.event .swiper-pagination span { background-color: white; }
-.side { width: 34%; }
+
+.event img {
+  width: 100%;
+  height: 100%;
+}
+
+.event .swiper-pagination {
+  bottom: 24px;
+}
+
+.event .swiper-pagination span {
+  background-color: white;
+}
+
+.side {
+  width: 34%;
+  margin-left: 1%;
+}
+
 .franchise {
   position: relative;
   box-sizing: border-box;
@@ -89,7 +130,13 @@
   color: white;
   font-size: 26px;
 }
-.franchise .btn { position: absolute; bottom: 28px; left: 30px; }
+
+.franchise .btn {
+  position: absolute;
+  bottom: 28px;
+  left: 30px;
+}
+
 .store {
   height: calc(50% - 12px);
   margin-top: 12px;
@@ -101,39 +148,78 @@
   padding: 4% 0;
   box-sizing: border-box;
 }
+
+.store img {
+  width: 224px;
+  max-width: 90%;
+  margin: 6px auto 0;
+}
+
+
+
 /* 광고영상 */
-.movie { position: relative; margin: 50px 0 100px; }
-.all { position: absolute; right: 0; top: 14px; font-size: 20px; }
+.movie {
+  position: relative;
+  margin: 50px 0 100px;
+}
+
+.all {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  font-size: 20px;
+}
+
 .video {
   position: relative;
   width: 32.7%;
   font-size: 22px;
   text-align: center;
 }
-.video > img { width: 100%; border-radius: 20px; margin-bottom: 16px; }
+
+.video > img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+/* 재생버튼. video에 relative 줬으니까 그 영역을 기준으로 잡음. */
 .play {
   position: absolute;
   left: 50%;
   top: 42%;
-  /* 이부분은 AI를 사용했습니다! 재생 아이콘을 가로와 세로로 크기의 절반씩 옮겨 중앙에 맞춥니다. */
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%) translateY(-50%);
 }
-.play img { width: 72px; opacity: .65; }
+
+.play img {
+  width: 72px;
+  opacity: .65;
+}
+
+
 
 /* 메뉴 소개와 브랜드 소개 */
-.card, .why, .story-left { width: 32.7%; }
+.card, .why, .story-left {
+  width: 32.7%;
+}
+
 .card, .story-left .info {
   background-color: white;
   border-radius: 20px;
   overflow: hidden;
 }
-.card > img { width: 100%; }
+
+.card > img {
+  width: 100%;
+}
+
 .info {
   position: relative;
   height: 210px;
   padding: 20px;
   box-sizing: border-box;
 }
+
 .info span {
   display: inline-block;
   font-size: 14px;
@@ -141,39 +227,92 @@
   padding: 8px 16px;
   border-radius: 8px;
 }
-.info p { font-size: 22px; margin-top: 16px; }
+
+.info p {
+  font-size: 22px;
+  margin-top: 16px;
+}
+
 .more {
   position: absolute;
   right: 40px;
   bottom: 24px;
   display: flex;
-  align-items: center;
   font-size: 17px;
 }
-.more img { margin-left: 10px; }
-.why .card { width: 100%; }
-.menu .card > img { height: 240px; }
-/* 이부분은 AI를 사용했습니다! 슬라이드 표시와 글자가 겹치지 않도록 위쪽 여백을 줍니다. */
-.why .info { text-align: center; padding-top: 48px; }
-.why .swiper-pagination { top: 20px; height: 24px; }
+
+.more img {
+  margin: auto 0 auto 10px;
+}
+
+.why .card {
+  width: 100%;
+}
+
+.menu .card > img {
+  height: 240px;
+}
+
+/* 위에 슬라이드 점 들어갈 자리만큼 띄워줌. */
+.why .info {
+  text-align: center;
+  padding: 48px 20px 20px;
+}
+
+.why .swiper-pagination {
+  top: 20px;
+  height: 24px;
+}
+
+
+
 .delivery {
   margin: 32px 0 48px;
   padding: 26px 0;
   border-radius: 20px;
   display: flex;
-  /* 이부분은 AI를 사용했습니다! 배달 안내와 전화번호 양옆에 여백을 나누어 둡니다. */
-  justify-content: space-around;
-  align-items: center;
   background-color: #502314;
   color: white;
 }
-.tel { display: flex; align-items: center; color: #ffb517; font-size: 48px; }
-.tel img { margin-right: 16px; }
-/* 이부분은 AI를 사용했습니다! 두 간격을 뺀 너비를 카드 세 개에 똑같이 나눕니다. */
-.story .card, .story-left { width: calc((100% - 40px) / 3); }
-.story .info { height: 176px; }
-.story .info p { font-size: 20px; }
-.story-left .info { height: calc(50% - 10px); margin-bottom: 20px; }
+
+/* 안쪽에 있는 제목까지 마진이 들어가면 안되니까 바로 밑에 있는 div만 선택함. */
+
+
+
+.delivery > div {
+  margin: auto;
+}
+
+.tel {
+  display: flex;
+  color: #ffb517;
+  font-size: 48px;
+}
+
+.tel img {
+  margin: auto 16px auto 0;
+}
+
+
+
+.story .card, .story-left {
+  width: 32.3%;
+}
+
+.story .info {
+  height: 176px;
+}
+
+.story .info p {
+  font-size: 20px;
+}
+
+.story-left .info {
+  height: calc(50% - 10px);
+  margin-bottom: 20px;
+}
+
+
 
 /* 앱 다운로드 */
 .app {
@@ -182,19 +321,43 @@
   height: 377px;
   border-radius: 20px;
   display: flex;
-  justify-content: center;
   overflow: hidden;
 }
+
 .phone {
+  margin-left: auto;
   width: 406px;
   background-image: url(../images/bg_appdown_phone.png);
   background-repeat: no-repeat;
 }
-.screen { width: 240px; height: 400px; margin: 42px 0 0 126px; border-radius: 32px; }
-.screen img { width: 100%; position: relative; top: -43px; }
-.benefit { padding: 38px 0; margin-left: 64px; width: 620px; }
-.benefit .sub-title { line-height: 1.3; }
-.benefit span { color: #d62300; }
+
+.screen {
+  width: 240px;
+  height: 400px;
+  margin: 42px 0 0 126px;
+  border-radius: 32px;
+}
+
+.screen img {
+  width: 100%;
+  position: relative;
+  top: -43px;
+}
+
+.benefit {
+  padding: 38px 0;
+  margin: 0 auto 0 64px;
+  width: 620px;
+}
+
+.benefit .sub-title {
+  line-height: 1.3;
+}
+
+.benefit span {
+  color: #d62300;
+}
+
 .benefit p {
   display: inline-block;
   padding: 6px 14px;
@@ -203,9 +366,23 @@
   color: white;
   border-radius: 8px;
 }
-.download { display: flex; }
-.download > img { width: 108px; height: 108px; margin-right: 20px; }
-.download div img { width: 158px; margin-bottom: 12px; }
+
+.download {
+  display: flex;
+}
+
+.download > img {
+  width: 108px;
+  height: 108px;
+  margin-right: 20px;
+}
+
+.download div img {
+  width: 158px;
+  margin-bottom: 12px;
+}
+
+
 
 /* 하단 */
 #foot_layout {
@@ -214,21 +391,41 @@
   color: #ac9288;
   font-size: 12px;
 }
-#foot_layout .inner { max-width: 1380px; width: calc(100% - 120px); }
-.small #foot_layout .inner { width: 94%; }
+
+#foot_layout .inner {
+  max-width: 1380px;
+  width: calc(100% - 120px);
+}
+
+.small #foot_layout .inner {
+  width: 94%;
+}
+
 .terms {
   display: flex;
-  align-items: center;
-  /* 이부분은 AI를 사용했습니다! 약관 항목 사이의 간격을 균등하게 맞춥니다. */
-  justify-content: space-between;
   margin-left: 227px;
 }
-#foot_layout .line { color: #855f50; text-decoration: underline; }
+
+#foot_layout .line {
+  color: #855f50;
+  text-decoration: underline;
+}
+
+.terms li {
+  margin: auto 0 auto auto;
+}
+
+.terms li:first-child {
+  margin-left: 0;
+}
+
+.terms .btn img {
+  margin: auto 0 auto auto;
+}
+
 .terms .btn {
   display: flex;
-  align-items: center;
-  /* 이부분은 AI를 사용했습니다! 채용사이트 글자와 화살표를 양쪽 끝에 배치합니다. */
-  justify-content: space-between;
+  line-height: 34px;
   width: 106px;
   height: 34px;
   box-sizing: border-box;
@@ -236,13 +433,46 @@
   color: #f5ebdc;
   font-size: 12px;
 }
-.company { display: flex; margin-top: 20px; }
-.company .logo { width: 200px; height: 24px; margin-right: 27px; }
-.company p { flex-grow: 1; line-height: 16.4px; font-weight: 700; }
-.sns { display: flex; align-items: center; }
-.sns li { margin-left: 20px; }
-.sns img { width: 32px; height: 32px; }
-.sns .family { position: relative; margin-left: 61px; }
+
+.company {
+  display: flex;
+  margin-top: 20px;
+}
+
+.company .logo {
+  width: 200px;
+  height: 24px;
+  margin-right: 27px;
+}
+
+.company .line {
+  margin-left: 10px;
+}
+
+.company p {
+  flex-grow: 1;
+  line-height: 16.4px;
+  font-weight: 700;
+}
+
+.sns {
+  display: flex;
+}
+
+.sns li {
+  margin: auto 0 auto 20px;
+}
+
+.sns img {
+  width: 32px;
+  height: 32px;
+}
+
+.sns .family {
+  position: relative;
+  margin-left: 61px;
+}
+
 .sns .family::before {
   content: "";
   position: absolute;
@@ -252,96 +482,299 @@
   height: 16px;
   background-color: #d7c5b6;
 }
-.store img { width: 224px; max-width: 90%; margin: 14px auto 0; }
-.small-menu { display: none; }
 
-/* 이부분은 AI를 사용했습니다! 창 너비에 따라 자바스크립트가 붙인 클래스로 아래 배치를 변경합니다. */
-/* 좁은 창의 상단 메뉴 */
-/* 이부분은 AI를 사용했습니다! 좁은 창에서 로고와 메뉴 아이콘을 양쪽 끝에 배치합니다. */
-.small #head_layout .inner { height: 56px; justify-content: space-between; }
-.small #head_layout img, .small .main-menu, .small #head_layout .btn { display: none; }
-.small #head_layout img:first-child { display: block; width: 132px; }
-.small .small-menu { display: block; font-size: 21px; }
-.small #body_layout { padding: 56px 0 40px; }
+.small-menu {
+  display: none;
+}
+
+
+
+/* 창 줄였을때. js에서 body에 small 붙으면 메뉴 대신 아이콘 보이게 함. */
+.small #head_layout .inner {
+  height: 56px;
+}
+
+.small #head_layout img, .small .main-menu, .small #head_layout .btn {
+  display: none;
+}
+
+.small #head_layout img:first-child {
+  display: block;
+  width: 132px;
+}
+
+.small .small-menu {
+  margin: auto 0 auto auto;
+  display: flex;
+}
+
+.small .small-menu span {
+  margin-left: 12px;
+  font-size: 24px;
+}
+
+.small #body_layout {
+  padding: 56px 0 40px;
+}
+
+
 
 /* 배너 아래에 가맹점과 매장 찾기 배치 */
-.small .banner { display: block; }
-.small .event { width: 100%; }
-.small .event img { height: auto; }
+.small .banner {
+  display: block;
+}
+
+.small .event {
+  width: 100%;
+}
+
+.small .event img {
+  height: auto;
+}
+
 .small .side {
+  margin-left: 0;
   display: flex;
-  /* 이부분은 AI를 사용했습니다! 가맹 안내와 매장 찾기 카드를 양쪽 끝에 배치합니다. */
-  justify-content: space-between;
   width: 100%;
   margin-top: 12px;
 }
+
 .small .franchise, .small .store {
-  width: calc(50% - 6px);
+  width: 49%;
   height: 220px;
   margin: 0;
   padding: 26px 18px;
 }
-.small .franchise { font-size: 24px; background-size: auto 94%; }
-.small .franchise .btn { left: 18px; bottom: 46px; font-size: 12px; padding: 6px 16px; }
-.small .store { font-size: 18px; }
-.small .store img { margin-top: 30px; }
 
-/* 한 줄에 한 개씩 표시 */
-.small .row { display: block; }
-.small .title { font-size: 30px; margin-bottom: 16px; }
-.small .movie { margin: 46px 0; }
-.small .all { top: 8px; }
+.small .franchise {
+  font-size: 24px;
+  background-size: auto 94%;
+}
+
+.small .franchise .btn {
+  left: 18px;
+  bottom: 46px;
+  font-size: 12px;
+  padding: 6px 16px;
+}
+
+.small .store {
+  margin-left: 2%;
+  font-size: 18px;
+}
+
+.small .store img {
+  margin-top: 30px;
+}
+
+
+
+/* block으로 바꿔서 한줄에 하나씩 */
+.small .row {
+  display: block;
+}
+
+.small .title {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.small .movie {
+  margin: 46px 0;
+}
+
+.small .all {
+  top: 8px;
+}
+
 .small .video, .small .card, .small .story-left, .small .why {
   width: 100%;
   margin-bottom: 24px;
 }
-.small .video > img { height: auto; }
-.small .menu .card > img { height: auto; }
-.small .why .card { margin: 0; }
-.small .story .info { height: auto; }
-.small .story-left .info { margin-bottom: 24px; }
-.small .delivery { flex-wrap: wrap; padding: 24px; }
-.small .tel { font-size: 34px; }
-/* 이부분은 AI를 사용했습니다! 휴대폰과 앱 안내 문구를 양쪽 끝에 배치합니다. */
-.small .app { justify-content: space-between; }
-.small .phone { width: 320px; background-position: right top; }
-.small .screen { margin-left: 40px; }
-.small .benefit { margin: 0; width: calc(100% - 340px); }
-.small .benefit .sub-title { font-size: 23px; }
-.small .benefit p { padding: 6px 8px; font-size: 14px; }
-.small .terms { margin-left: 0; flex-wrap: wrap; }
-.small .terms li { margin: 6px 12px 6px 0; }
-.small .company { display: block; }
-.small .logo { margin-bottom: 24px; }
-.small .sns { margin-top: 20px; }
-.small .sns li:first-child { margin-left: 0; }
+
+.small .video > img {
+  height: auto;
+}
+
+.small .menu .card > img {
+  height: auto;
+}
+
+.small .why .card {
+  margin: 0;
+}
+
+.small .story .info {
+  height: auto;
+}
+
+.small .story-left .info {
+  margin-bottom: 24px;
+}
+
+.small .delivery {
+  flex-wrap: wrap;
+  padding: 24px;
+}
+
+.small .tel {
+  font-size: 34px;
+}
+
+.small .phone {
+  width: 320px;
+  background-position: right top;
+}
+
+.small .screen {
+  margin-left: 40px;
+}
+
+.small .benefit {
+  margin-left: 20px;
+  width: calc(100% - 340px);
+}
+
+.small .benefit .sub-title {
+  font-size: 23px;
+}
+
+.small .benefit p {
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.small .terms {
+  margin-left: 0;
+  flex-wrap: wrap;
+}
+
+.small .terms li {
+  margin: 6px 12px 6px 0;
+}
+
+.small .company {
+  display: block;
+}
+
+.small .logo {
+  margin-bottom: 24px;
+}
+
+.small .sns {
+  margin-top: 20px;
+}
+
+.small .sns li:first-child {
+  margin-left: 0;
+}
+
+
 
 /* 작은 창에서 카드 크기 조정 */
-.compact .franchise, .compact .store { height: 170px; padding: 16px 12px; font-size: 17px; }
-.compact .franchise .btn { left: 12px; bottom: 24px; padding: 6px 9px; }
-.compact .store img { width: 180px; margin-top: 14px; }
-.compact .phone { max-width: 100%; }
+.compact .franchise, .compact .store {
+  height: 170px;
+  padding: 16px 12px;
+  font-size: 17px;
+}
+
+.compact .franchise .btn {
+  left: 12px;
+  bottom: 24px;
+  padding: 6px 9px;
+}
+
+.compact .store img {
+  width: 180px;
+  margin-top: 14px;
+}
+
+.compact .phone {
+  max-width: 100%;
+}
+
+
 
 /* 휴대폰 크기 */
-.mobile .side { display: block; }
-.mobile .franchise, .mobile .store { width: 100%; margin-bottom: 12px; }
-.mobile .event .swiper-pagination { bottom: 8px; }
-.mobile .event .swiper-pagination span { margin: 0 2px; }
-.mobile .title { font-size: 21px; }
-.mobile .all { font-size: 15px; top: 4px; }
-.mobile .video, .mobile .info p { font-size: 18px; }
-.mobile .play img { width: 48px; }
-.mobile .sub-title, .compact .benefit .sub-title { font-size: 19px; }
-.mobile .delivery { font-size: 13px; }
-.mobile .tel { font-size: 26px; margin-top: 18px; }
-.mobile .tel img { width: 60px; }
-.compact .app { display: block; height: auto; }
-.compact .phone { height: 290px; overflow: hidden; margin: auto; }
-.compact .benefit { width: 92%; margin: auto; }
-.compact .benefit p { font-size: 12px; padding: 6px; }
+.mobile .side {
+  display: block;
+}
+
+.mobile .store {
+  margin-left: 0;
+}
+
+.mobile .franchise, .mobile .store {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.mobile .event .swiper-pagination {
+  bottom: 8px;
+}
+
+.mobile .event .swiper-pagination span {
+  margin: 0 2px;
+}
+
+.mobile .title {
+  font-size: 21px;
+}
+
+.mobile .all {
+  font-size: 15px;
+  top: 4px;
+}
+
+.mobile .video, .mobile .info p {
+  font-size: 18px;
+}
+
+.mobile .play img {
+  width: 48px;
+}
+
+.mobile .sub-title, .compact .benefit .sub-title {
+  font-size: 19px;
+}
+
+.mobile .delivery {
+  font-size: 13px;
+}
+
+.mobile .tel {
+  font-size: 26px;
+  margin-top: 18px;
+}
+
+.mobile .tel img {
+  width: 60px;
+}
+
+.compact .app {
+  display: block;
+  height: auto;
+}
+
+.compact .phone {
+  height: 290px;
+  overflow: hidden;
+  margin: auto;
+}
+
+.compact .benefit {
+  width: 92%;
+  margin: auto;
+}
+
+.compact .benefit p {
+  font-size: 12px;
+  padding: 6px;
+}
 
 
-/* 맨 위로 이동 */
+
+/* 맨 위로 이동. */
 #to-top {
   position: fixed;
   right: 20px;
@@ -353,13 +786,16 @@
   border: 1px solid #e4d7c7;
   background-color: #faf5ef;
   display: none;
-  align-items: center;
-  justify-content: center;
   cursor: pointer;
   opacity: 0;
 }
-#to-top:hover { background-color: white; }
 
+#to-top span {
+  width: 24px;
+  height: 24px;
+  margin: auto;
+}
 
-
-
+#to-top:hover {
+  background-color: white;
+}

@@ -1,16 +1,27 @@
+/* 여러 군데 같이 쓰는건 common.css에 따로 빼놓음. */
 body {
   background-color: #f5ebdc;
   color: #502314;
   font-weight: 900;
   line-height: 1.4;
 }
+
+
+
+/* inner로 묶어 놓으면? 창을 더 늘려도 안에 내용은 1320px까지만 늘어남. */
 .inner {
   position: relative;
   max-width: 1320px;
   width: 94%;
   margin: auto;
 }
-img { display: block; }
+
+img {
+  display: block;
+}
+
+
+
 .btn {
   display: inline-block;
   background-color: #502314;
@@ -20,17 +31,39 @@ img { display: block; }
   padding: 8px 20px;
   text-align: center;
 }
+
+
+
 .title {
   font-size: 36px;
   margin-bottom: 30px;
 }
-.sub-title { font-size: 30px; }
+
+.sub-title {
+  font-size: 30px;
+}
+
+
+
 .row {
   display: flex;
-  /* 이부분은 AI를 사용했습니다! 같은 줄에 있는 카드 사이의 간격을 균등하게 맞춥니다. */
-  justify-content: space-between;
 }
-.swiper { margin: 0; }
+
+
+
+.swiper {
+  margin: 0;
+}
+
+/* 첫번째꺼는 왼쪽에 붙이고 나머지는 왼쪽 마진으로 간격 줌. */
+.row > div {
+  margin-left: auto;
+}
+
+.row > div:first-child {
+  margin-left: 0;
+}
+
 .swiper-pagination .swiper-pagination-bullet-active {
   width: 24px;
   border-radius: 5px;
