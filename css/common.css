@@ -1,0 +1,38 @@
+body {
+  background-color: #f5ebdc;
+  color: #502314;
+  font-weight: 900;
+  line-height: 1.4;
+}
+.inner {
+  position: relative;
+  max-width: 1320px;
+  width: 94%;
+  margin: auto;
+}
+img { display: block; }
+.btn {
+  display: inline-block;
+  background-color: #502314;
+  color: white;
+  font-size: 14px;
+  border-radius: 30px;
+  padding: 8px 20px;
+  text-align: center;
+}
+.title {
+  font-size: 36px;
+  margin-bottom: 30px;
+}
+.sub-title { font-size: 30px; }
+.row {
+  display: flex;
+  /* 이부분은 AI를 사용했습니다! 같은 줄에 있는 카드 사이의 간격을 균등하게 맞춥니다. */
+  justify-content: space-between;
+}
+.swiper { margin: 0; }
+.swiper-pagination .swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 5px;
+  background-color: #502314;
+}
